@@ -1,0 +1,24 @@
+{
+  "name": "wddm130-lab06",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/TobilobaOwoade/wddm130-lab06#readme",
+  "bugs": {
+    "url": "https://github.com/TobilobaOwoade/wddm130-lab06/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TobilobaOwoade/wddm130-lab06.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "ejs": "^6.0.1",
+    "express": "^5.2.1"
+  }
+}
