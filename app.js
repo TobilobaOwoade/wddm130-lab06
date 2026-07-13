@@ -1,6 +1,9 @@
 const express = require('express');
 const path = require('path');
 const app = express();
+const fileupload = require('express-fileupload');
+app.use(fileupload());
+
 app.set('view engine', 'ejs');
 app.use(express.static(path.join(__dirname, 'public')));
 app.set('views', path.join(__dirname, 'views'));
@@ -42,6 +45,13 @@ app.post('/process', [
         var numTickets = parseInt(req.body.tickets, 10);
         var campus = req.body.campus;
 
+        //file handling to accept and store the incoming image
+        var imName = req.files.myImage.name;
+        var image = req.files.myImage;
+        var destination = 'public/images/' + imName;
+        image.mv (destination, (err) => {
+          console.log(err)
+        });
         var lunchCost = needLunch == "yes" ? 60 : 0;
         var ticketCost = numTickets * 100;
         var sub = lunchCost + ticketCost;

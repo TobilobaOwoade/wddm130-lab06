@@ -2,7 +2,7 @@
 <%- include('layouts/nav') -%>
 
   <section class="w50">
-    <form name="myform" method="Post" action="/process">
+    <form name="myform" method="Post" action="/process" enctype="multipart/form-data">
       <label>Name</label>
       <input id="name" placeholder="First Last" type="text" name="name"><br/>
 
@@ -35,7 +35,11 @@
           <option value="Doon">Doon</option>
           <option value="Waterloo">Waterloo</option>
           <option value="Cambridge">Cambridge</option>
-      </select><br/><br/>
+      </select>
+      <label>Add image</label>
+      <input type="file" name="myImage" id="myImage" accept="image/*"><br/>
+      
+      <br/><br/>
 
       <input type="submit" value="Submit">
       <p id="errors">
@@ -58,7 +62,8 @@
         <p>Sub Total: <%=receipt.subTotal %></p>
         <p>Taxes: <%=receipt.taxes.toFixed(2) %></p>
         <p>Total: <%=receipt.total.toFixed(2) %></p>
-      <% } %>
+        <img src="<%=receipt.image %>" width="300px"/>
+      <%} %>
     </div>
   </section>
 <div class="clear"></div>
