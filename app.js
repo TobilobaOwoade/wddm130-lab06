@@ -17,6 +17,18 @@ app.get('/', (req, res) => {
 app.post('/process', [
 check('name', 'Must have a name').notEmpty(),
 check('email', 'Must have email').isEmail()
+check('lunch', 'Should Select atleast one').notEmpty(),
+check('tickets', 'Should Select atleast one Ticket').notEmpty(),
+check('campus', 'Should Select atleast one Campus').notEmpty(),
+check('postcode', 'Invalid Postal Code').matches(/^[a-zA-Z]\d[a-zA-Z][ -]?\d[a-zA-Z]\d$/),
+check('phone', 'Invalid Phone Number').matches(/^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/),
+body('lunch').custom(async value, { req }) => {
+  if(value === "yes" && req.body.tickets < 2){
+    throw new Error('If lunch selected, need at least 2 tickets');Should Select atleast one');
+  }
+
+
+
 ]
   ,(req, res) => {
 
