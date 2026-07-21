@@ -1,6 +1,9 @@
 const express = require('express');
 const path = require('path');
 const app = express();
+const fileUpload = require('express-fileupload');
+app.use(fileUpload());
+
 app.set('view engine', 'ejs');
 app.use(express.static(path.join(__dirname, 'public')));
 app.set('views', path.join(__dirname, 'views'));
@@ -14,7 +17,18 @@ app.get('/', (req, res) => {
 //To handle the form info
 app.post('/process',[
     check('name', 'Must have a name').notEmpty(),
-    check('email', 'Must have email').isEmail()
+    check('email', 'Must have email').isEmail(),
+    check('lunch','Should Select (Lunch Yes/No)').notEmpty(),
+    check('tickets','Should Select at least one Ticket').notEmpty(),
+    check('campus','Should Select a campus').notEmpty(),
+    check('postcode','Invalid Postal Code').matches(/^[a-zA-Z]\d[a-zA-Z]\s\d[a-zA-Z]\d$/),
+    check('phone','Invalid Phone No').matches(/^\d{3}(\s|-)\d{3}(\s|-)\d{4}$/),
+
+    check('lunch').custom(async (val, { req })=>{
+        if(val == "yes" && req.body.tickets < 2){
+            throw new Error('If lunch selected, need at least 2 tickets');
+        }
+    })
     ],
  (req, res) => {
    
@@ -33,9 +47,32 @@ app.post('/process',[
         var numTickets = req.body.tickets;
         var campus= req.body.campus;
 
-        console.log(`${needLunch} -- ${numTickets} -- ${campus}`);
+        //File Handling to accept and store the incoming image
+        var imName = req.files.myImage.name;
+        var image = req.files.myImage;
+        var dest = 'public/images/'+imName;
+        image.mv(dest,(err)=>{
+            console.log(err);
+        })
 
-        res.redirect('/');
+        var lunchCost = needLunch == "yes" ? 60: 0;
+        var ticketCost = numTickets * 100;
+        var sub = lunchCost+ticketCost;
+
+        var recpt={
+            'name': name,
+            'lunchCost': lunchCost,
+            'ticketCost': ticketCost,
+            'subTotal': sub,
+            'taxes': 0.13*sub,
+            'total': 1.13*sub,
+            'image':'images/'+imName
+        }
+        res.render('form',{receipt: recpt})
+
+
+        //console.log(`${needLunch} -- ${numTickets} -- ${campus}`);
+        //res.redirect('/');
     }
 
 });

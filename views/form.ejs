@@ -4,7 +4,7 @@
   
   <section class="w50">
     <!--form name="myform" method="Post" onsubmit="return formSubmit();"  action="" -->
-    <form name="myform" method="Post" action="/process">
+    <form name="myform" method="Post" action="/process" enctype="multipart/form-data">
       <label>Name</label>
       <input id="name" placeholder="First Last" type="text" name="name"><br/>
 
@@ -39,6 +39,10 @@
           <option value="Cambridge">Cambridge</option>
       </select>
 
+      <label>Add Image: </label>
+      <input type="file" name="myImage" id="myImage" accept="image/*"/>
+
+
       <br/><br/>
 
       <input type="submit" value="Submit">
@@ -58,6 +62,18 @@
 <section class="w50">
   <div class="formData">
     <p id="formResult">This is where the form data will show up.</p>
+    
+    <%if(typeof receipt != 'undefined'){%>
+      <p>Name: <%=receipt.name%></p>
+      <p>Lunch: $ <%=receipt.lunchCost%></p>
+      <p>Ticket: $ <%=receipt.ticketCost%></p>
+      <p>Sub Total: $ <%=receipt.subTotal%></p>
+      <p>Taxes: <%=receipt.taxes.toFixed(2)%></p>
+      <p>Total: <%=receipt.total.toFixed(2)%></p>
+      <img src="<%=receipt.image%>" width=300px/>
+    <%}%>
+
+
   </div>
 </section>
 <div class="clear"></div>
