@@ -1,0 +1,41 @@
+<%- include('layouts/header') %>
+<%- include('layouts/nav') %>
+
+<main class="orders-page">
+  <h1>All Orders</h1>
+
+  <% if (!orders || orders.length === 0) { %>
+    <p class="empty-orders">No orders have been placed yet.</p>
+  <% } else { %>
+    <div class="orders-table-wrapper">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Postcode</th>
+            <th>Lunch</th>
+            <th>Tickets</th>
+            <th>Campus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% orders.forEach((order) => { %>
+            <tr>
+              <td><%= order.name %></td>
+              <td><%= order.email %></td>
+              <td><%= order.phone %></td>
+              <td><%= order.postcode %></td>
+              <td><%= order.lunch ? 'Yes' : 'No' %></td>
+              <td><%= order.tickets %></td>
+              <td><%= order.campus %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</main>
+
+<%- include('layouts/footer') %>

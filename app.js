@@ -2,6 +2,7 @@ const express = require('express');
 const path = require('path');
 const app = express();
 const fileUpload = require('express-fileupload');
+const mongoose = require('mongoose'); //Adding mongoose to connect to MongoDb
 app.use(fileUpload());
 
 app.set('view engine', 'ejs');
@@ -9,6 +10,21 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({extended:false}));
 const {check, validationResult} = require('express-validator'); // ES6 standard for destructuring an object
+
+mongoose.connect("mongodb+srv://gayan:1q2w3e4r@cluster0.ewtfalj.mongodb.net/Lab-7")
+
+const Order = mongoose.model('Order', {
+    name: String,
+    email: String,
+    phone: String,
+    postcode: String,
+    lunch:String,
+    tickets:Number,
+    campus:String,
+    imPath:String
+}
+
+)
 
 app.get('/', (req, res) => {
     res.render('form');
@@ -28,7 +44,11 @@ app.post('/process',[
         if(val == "yes" && req.body.tickets < 2){
             throw new Error('If lunch selected, need at least 2 tickets');
         }
-    })
+    }),
+    check('tickets').custom(async (val) =>{
+        if(isNaN(val) || val < 0){
+            throw new Error('Either the input is not a number or Number < 0');
+        }})
     ],
  (req, res) => {
    
@@ -59,6 +79,24 @@ app.post('/process',[
         var ticketCost = numTickets * 100;
         var sub = lunchCost+ticketCost;
 
+
+        var newOrder = new Order({
+            name: name,
+            email: email,
+            phone: phNo,   
+            postcode: postal,
+            lunch: needLunch === "yes",
+            tickets: numTickets,
+            campus: campus,
+            imPath:""
+        });
+
+        newOrder.save().then((data)=>{
+            console.log("Data Saved to MongoDB")
+        }).catch((err)=>{
+            console.log("Error in saving to MongoDB")
+        })
+
         var recpt={
             'name': name,
             'lunchCost': lunchCost,
@@ -77,7 +115,15 @@ app.post('/process',[
 
 });
 
+app.get('/all', (req, res) => {
+    Order.find().then((data)=>{
+        res.render('allOrder', {orders: data})
+        }).catch((err)=>{
+            console.log("DB Reading Error")
+        })
+})
+
 
 app.listen(3000, () => {
-console.log('Server running on http://localhost:3000');
+  console.log("My app is running on http://localhost:3000");
 });
